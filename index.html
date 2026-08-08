@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CAT + GMAT — 22-Week Plan</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#161b22; --bg3:#1c2330; --line:#2a3340;
+    --txt:#e6edf3; --mut:#8b97a7; --dim:#5c6b7c;
+    --acc:#7c5cff; --acc2:#22d3ee; --grad:linear-gradient(135deg,#7c5cff,#22d3ee);
+    --q:#f59e0b; --v:#34d399; --d:#f472b6; --m:#60a5fa;
+    --ok:#22c55e; --warn:#f59e0b; --rad:14px;
+    --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#1a2030 0,var(--bg) 55%);
+    color:var(--txt);line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
+  a{color:var(--acc2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px 80px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .hbar{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:18px;letter-spacing:.3px;display:flex;align-items:center;gap:9px}
+  .logo .dot{width:11px;height:11px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px var(--acc)}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  nav button{background:transparent;border:1px solid transparent;color:var(--mut);padding:8px 14px;border-radius:10px;
+    font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s}
+  nav button:hover{color:var(--txt);background:var(--bg2)}
+  nav button.active{color:var(--txt);background:var(--bg3);border-color:var(--line)}
+
+  /* Generic */
+  .tab{display:none;animation:fade .35s ease}
+  .tab.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);padding:18px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:16px}
+  h2.section{font-size:22px;margin:26px 0 14px;display:flex;align-items:center;gap:10px}
+  h2.section .bar{width:5px;height:22px;border-radius:3px;background:var(--grad)}
+  .sub{color:var(--mut);font-size:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+  .pill.q{background:rgba(245,158,11,.13);color:var(--q)}
+  .pill.v{background:rgba(52,211,153,.13);color:var(--v)}
+  .pill.d{background:rgba(244,114,182,.13);color:var(--d)}
+  .pill.m{background:rgba(96,165,250,.13);color:var(--m)}
+  .btn{background:var(--bg3);border:1px solid var(--line);color:var(--txt);padding:9px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-size:13.5px;transition:.15s}
+  .btn:hover{border-color:var(--acc)}
+  .btn.primary{background:var(--grad);border:none;color:#0b0f14}
+  .btn.primary:hover{filter:brightness(1.08)}
+
+  /* Hero / dashboard */
+  .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:22px}
+  @media(max-width:820px){.hero{grid-template-columns:1fr}}
+  .hero .big{padding:24px}
+  .countdown{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+  .cd{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-align:center;min-width:84px;flex:1}
+  .cd b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+  .cd span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+  .ring{display:flex;align-items:center;gap:18px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .pct{font-size:34px;font-weight:800}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .stat{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .stat b{font-size:24px;font-weight:800;display:block}
+  .stat span{font-size:11.5px;color:var(--mut)}
+
+  /* progress bars */
+  .pbar{height:9px;background:var(--bg3);border-radius:999px;overflow:hidden;margin-top:7px}
+  .pbar > i{display:block;height:100%;border-radius:999px;transition:width .5s ease}
+  .legend{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:2px}
+
+  /* tasks */
+  .task{display:flex;gap:13px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);transition:.15s}
+  .task + .task{margin-top:9px}
+  .task:hover{border-color:#39455a}
+  .task.done{opacity:.55}
+  .task.done .title{text-decoration:line-through}
+  .chk{width:22px;height:22px;border-radius:7px;border:2px solid var(--dim);flex:0 0 auto;cursor:pointer;display:grid;place-items:center;margin-top:1px;transition:.15s}
+  .chk:hover{border-color:var(--acc)}
+  .task.done .chk{background:var(--ok);border-color:var(--ok)}
+  .chk svg{opacity:0;transition:.15s}
+  .task.done .chk svg{opacity:1}
+  .task .time{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--mut);font-weight:700;white-space:nowrap}
+  .task .title{font-weight:600;font-size:14.5px}
+  .task .meta{display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap}
+  .blocked{display:flex;gap:13px;align-items:center;padding:11px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--dim);font-size:13.5px;font-weight:600}
+  .blocked + .blocked{margin-top:9px}
+
+  /* timeline (schedule) */
+  .day-nav{display:flex;align-items:center;gap:12px;margin:14px 0}
+  .day-nav .which{font-weight:700;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+  tbody tr:hover{background:var(--bg3)}
+  input,textarea,select{font-family:inherit;background:var(--bg3);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font-size:14px}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)}
+  textarea{width:100%;resize:vertical;min-height:90px;line-height:1.55}
+
+  /* week accordion */
+  .week{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:11px;background:var(--bg2)}
+  .week-h{display:flex;align-items:center;gap:13px;padding:15px 17px;cursor:pointer;user-select:none}
+  .week-h:hover{background:var(--bg3)}
+  .week-num{width:42px;height:42px;border-radius:11px;background:var(--bg3);display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 auto;border:1px solid var(--line)}
+  .week-h.cur .week-num{background:var(--grad);color:#0b0f14;border:none}
+  .week-title{font-weight:700;font-size:15px}
+  .week-meta{font-size:12.5px;color:var(--mut);margin-top:2px}
+  .week-body{display:none;padding:6px 17px 17px;border-top:1px solid var(--line)}
+  .week.open .week-body{display:block}
+  .week .caret{margin-left:auto;color:var(--mut);transition:.2s}
+  .week.open .caret{transform:rotate(180deg)}
+  .focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:12px 0 4px}
+  @media(max-width:700px){.focus-grid{grid-template-columns:1fr}}
+  .focus-box{background:var(--bg3);border:1px solid var(--line);border-radius:11px;padding:13px}
+  .focus-box h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+  .focus-box p{font-size:13.5px;color:var(--txt)}
+
+  /* mocks */
+  .mock-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;align-items:end}
+  .mock-form label{font-size:12px;color:var(--mut);display:block;margin-bottom:5px;font-weight:600}
+  .mock-form input,.mock-form select{width:100%}
+  .scorechip{font-weight:800;font-variant-numeric:tabular-nums}
+
+  /* resources */
+  .res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:760px){.res-grid{grid-template-columns:1fr}}
+  .res h4{font-size:15px;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .res ul{list-style:none;display:grid;gap:8px}
+  .res li{font-size:13.5px;color:var(--mut);padding-left:18px;position:relative}
+  .res li::before{content:"▸";position:absolute;left:0;color:var(--acc)}
+  .res li b{color:var(--txt);font-weight:600}
+
+  /* timer */
+  .timer-wrap{text-align:center;padding:30px 20px}
+  .clock{font-size:74px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:10px 0}
+  .timer-modes{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+  .timer-modes button{padding:7px 16px}
+  .timer-modes button.active{background:var(--grad);border:none;color:#0b0f14}
+  .timer-ctrl{display:flex;gap:10px;justify-content:center}
+
+  .note{font-size:13px;color:var(--mut);background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;margin-top:12px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--bg3);border:1px solid var(--acc);color:var(--txt);padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:100;box-shadow:var(--shadow)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .spacer{flex:1}
+  .muted{color:var(--mut)}
+  .tiny{font-size:12px}
+  footer{text-align:center;color:var(--dim);font-size:12.5px;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="logo"><span class="dot"></span> <span class="grad">CAT</span> + <span class="grad">GMAT</span> · 22-Week Plan</div>
+    <nav id="nav">
+      <button data-tab="dash" class="active">Dashboard</button>
+      <button data-tab="today">Today</button>
+      <button data-tab="plan">22-Week Plan</button>
+      <button data-tab="mocks">Mocks</button>
+      <button data-tab="resources">Resources</button>
+      <button data-tab="timer">Focus Timer</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="tab active" id="dash">
+    <div class="hero">
+      <div class="card big">
+        <div class="row">
+          <div>
+            <div class="sub">Target exam window</div>
+            <div style="font-size:21px;font-weight:800" id="examLabel">—</div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn" id="editDates">⚙︎ Dates</button>
+        </div>
+        <div class="countdown" id="countdown"></div>
+        <div class="note">📌 <b>Your reality:</b> Job Mon–Sat 9 AM–9 PM. This plan uses two protected windows daily — <b>6:00–7:30 AM</b> (fresh-brain concept work) and <b>9:30–11:00 PM</b> (practice & drills) — plus a heavy <b>Sunday</b>. ~3 hrs × 6 days + ~7 hrs Sunday ≈ <b>25 hrs/week</b> → <b>~550 hrs</b> over 22 weeks. <b>CAT: 29 Nov 2026</b>; book your <b>GMAT</b> for the same late-Nov / early-Dec window.</div>
+      </div>
+      <div class="card">
+        <div class="sub">Overall completion</div>
+        <div class="ring" style="margin-top:14px">
+          <svg width="118" height="118" viewBox="0 0 118 118">
+            <circle cx="59" cy="59" r="50" fill="none" stroke="#222b38" stroke-width="13"/>
+            <circle id="ringFg" cx="59" cy="59" r="50" fill="none" stroke="url(#g)" stroke-width="13" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/>
+            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+          </svg>
+          <div>
+            <div class="pct grad" id="ringPct">0%</div>
+            <div class="sub" id="ringSub">0 / 0 tasks</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b id="stStreak">0</b><span>🔥 day streak</span></div>
+          <div class="stat"><b id="stWeek">1</b><span>current week</span></div>
+          <div class="stat"><b id="stMock">—</b><span>last mock %ile</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section"><span class="bar"></span>Section progress</h2>
+    <div class="grid card" id="sectionProgress" style="gap:18px"></div>
+
+    <h2 class="section"><span class="bar"></span>How the 22 weeks flow</h2>
+    <div class="grid card" style="gap:14px">
+      <div class="row" style="align-items:flex-start;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:180px">
+          <span class="pill q">Phase 1 · Wk 1–6</span>
+          <h4 style="margin:8px 0 4px">Build the base</h4>
+          <p class="sub">Number system + all of Arithmetic, RC active-reading + CR intro, DI basics + LR arrangements. Diagnostic mocks in weeks 3 & 6.</p>
+        </div>
+        <div style="flex:1;min-width:180px">
+          <span class="pill v">Phase 2 · Wk 7–13</span>
+          <h4 style="margin:8px 0 4px">Core machinery</h4>
+          <p class="sub">Algebra → Geometry in full; advanced Verbal (CR, SC, dense RC); Data Insights + Data Sufficiency + LR games. Mocks in weeks 9 & 12.</p>
+        </div>
+        <div style="flex:1;min-width:180px">
+          <span class="pill d">Phase 3 · Wk 14–17</span>
+          <h4 style="margin:8px 0 4px">Advanced & integrate</h4>
+          <p class="sub">Modern Math (P&C, probability, sets), number properties, shortcuts; GMAT-focused SC/CR; CAT set-selection mastery. Mocks 5 & 6.</p>
+        </div>
+        <div style="flex:1;min-width:180px">
+          <span class="pill m">Phase 4 · Wk 18–21</span>
+          <h4 style="margin:8px 0 4px">Test mode</h4>
+          <p class="sub">Weekly full mocks (7–10), timed sectionals daily, weak-area surgery, master error-log review, re-do flagged questions.</p>
+        </div>
+        <div style="flex:1;min-width:180px">
+          <span class="pill q">Phase 5 · Wk 22</span>
+          <h4 style="margin:8px 0 4px">Taper & peak</h4>
+          <p class="sub">No new topics — formula sheets, CR/SC rules, best patterns. Final Mock 11, rest, and peak for <b>29 Nov</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TODAY ================= -->
+  <section class="tab" id="today">
+    <h2 class="section"><span class="bar"></span><span id="todayHeading">Today</span></h2>
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn" id="prevDay">← Prev</button>
+      <button class="btn" id="todayBtn">Today</button>
+      <button class="btn" id="nextDay">Next →</button>
+      <div class="spacer"></div>
+      <span class="sub" id="dayContext"></span>
+    </div>
+    <div class="card" id="todayTasks"></div>
+    <div class="card" style="margin-top:16px">
+      <h4 style="margin-bottom:6px">📓 Error log / notes for this day</h4>
+      <p class="sub" style="margin-bottom:8px">Jot mistakes, tricky concepts, formulas to revisit. Saved automatically.</p>
+      <textarea id="dayNote" placeholder="e.g. Mixed up combination vs permutation in Q14… revisit remainders theorem…"></textarea>
+    </div>
+  </section>
+
+  <!-- ================= PLAN ================= -->
+  <section class="tab" id="plan">
+    <h2 class="section"><span class="bar"></span>The full 22-week curriculum</h2>
+    <p class="sub" style="margin-bottom:14px">Click any week to expand its daily breakdown. Your current week is highlighted. Every task is checkable and syncs with your progress.</p>
+    <div id="weekList"></div>
+  </section>
+
+  <!-- ================= MOCKS ================= -->
+  <section class="tab" id="mocks">
+    <h2 class="section"><span class="bar"></span>Mock test tracker</h2>
+    <p class="sub" style="margin-bottom:14px">Log every full-length mock. Track the trend — percentile movement matters far more than any single score.</p>
+    <div class="card">
+      <div class="mock-form">
+        <div><label>Date</label><input type="date" id="mDate"></div>
+        <div><label>Exam</label><select id="mExam"><option>CAT</option><option>GMAT</option></select></div>
+        <div><label>Score</label><input type="number" id="mScore" placeholder="e.g. 92 / 705"></div>
+        <div><label>Percentile</label><input type="number" id="mPct" placeholder="e.g. 95"></div>
+        <div><label>Weakest area</label><input type="text" id="mWeak" placeholder="e.g. DILR set 3"></div>
+        <div><button class="btn primary" id="addMock">+ Log mock</button></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;overflow-x:auto">
+      <table id="mockTable">
+        <thead><tr><th>#</th><th>Date</th><th>Exam</th><th>Score</th><th>%ile</th><th>Weakest area</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="sub" id="noMocks" style="text-align:center;padding:18px">No mocks logged yet. Your first diagnostic is scheduled for <b>Sunday of Week 4</b>.</p>
+    </div>
+  </section>
+
+  <!-- ================= RESOURCES ================= -->
+  <section class="tab" id="resources">
+    <h2 class="section"><span class="bar"></span>Curated resources</h2>
+    <div class="res-grid">
+      <div class="card res">
+        <h4><span class="pill q">Quant</span></h4>
+        <ul>
+          <li><b>Arun Sharma — Quantitative Aptitude (CAT)</b>: LOD 1→2→3 graded practice. The workhorse.</li>
+          <li><b>Nishit Sinha — Pearson QA</b>: cleaner theory, great for concepts.</li>
+          <li><b>GMAT Official Guide (Quant Review)</b>: real retired GMAT questions.</li>
+          <li><b>Manhattan Prep — Number Properties / Algebra</b>: gold for GMAT quant logic.</li>
+          <li>Daily: keep a <b>formula + shortcut notebook</b> you can revise in 15 min.</li>
+        </ul>
+      </div>
+      <div class="card res">
+        <h4><span class="pill v">Verbal</span></h4>
+        <ul>
+          <li><b>Manhattan — Critical Reasoning & RC</b>: the CR frameworks transfer to both exams.</li>
+          <li><b>GMAT Official Guide (Verbal Review)</b>: real CR/RC/SC items.</li>
+          <li><b>Aristotle SC Grimoire</b> (GMAT sentence correction).</li>
+          <li>Read daily: <b>Aeon, The Economist, Atlantic</b> — builds RC stamina + speed.</li>
+          <li>CAT VARC: practice <b>para-jumbles & summary</b> from past papers.</li>
+        </ul>
+      </div>
+      <div class="card res">
+        <h4><span class="pill d">DILR / Data Insights</span></h4>
+        <ul>
+          <li><b>Arun Sharma — DI & LR (CAT)</b>: caselets, puzzles, games.</li>
+          <li><b>Nishit Sinha — DILR</b>: structured set-based practice.</li>
+          <li><b>GMAT Data Insights</b>: data sufficiency, multi-source, two-part, graphics interpretation.</li>
+          <li>Drill <b>set selection</b> — picking the right 2 of 4 sets is half the CAT DILR battle.</li>
+        </ul>
+      </div>
+      <div class="card res">
+        <h4><span class="pill m">Mocks & platforms</span></h4>
+        <ul>
+          <li><b>CAT</b>: IMS SIMCAT, TIME AIMCAT, Cracku — full national-level mocks.</li>
+          <li><b>GMAT</b>: <b>mba.com Official Practice Exams 1–6</b> (most accurate score predictor).</li>
+          <li><b>GMAT Club</b> forum — error log + timer + community solutions.</li>
+          <li>Analyse every mock <b>2× longer than you took it</b>. That's where the score lives.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px">⚖️ <b>CAT vs GMAT overlap:</b> Quant (arithmetic, algebra, number properties) and Verbal RC are ~70% shared — study once, apply to both. The <b>exam-specific</b> wedges to budget separately: CAT's <b>DILR + para-jumbles</b>, and GMAT's <b>Data Sufficiency + Sentence Correction + Data Insights</b>.</div>
+  </section>
+
+  <!-- ================= TIMER ================= -->
+  <section class="tab" id="timer">
+    <h2 class="section"><span class="bar"></span>Focus timer (Pomodoro)</h2>
+    <div class="card timer-wrap">
+      <div class="timer-modes" id="timerModes">
+        <button data-min="25" class="active">Focus · 25</button>
+        <button data-min="50">Deep · 50</button>
+        <button data-min="5">Break · 5</button>
+      </div>
+      <div class="clock" id="clock">25:00</div>
+      <div class="timer-ctrl">
+        <button class="btn primary" id="tStart">Start</button>
+        <button class="btn" id="tReset">Reset</button>
+      </div>
+      <p class="sub" style="margin-top:18px">Sessions completed today: <b id="pomoCount">0</b> · Suggested: 2 in the morning slot, 2–3 at night, 6+ on Sunday.</p>
+    </div>
+  </section>
+
+  <footer>Built for a 3-month CAT + GMAT sprint · all progress saved locally in your browser · <span id="resetWrap"><a href="#" id="resetAll">reset all data</a></span></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================== DATA: 22-week curriculum (28 Jun → 29 Nov, CAT day) =================== */
+const WEEKS = [
+  // ---- Phase 1 · Foundation (Wk 1-6) ----
+  {phase:'Foundation',q:'Number System — factors, HCF/LCM, divisibility, remainders, base systems',v:'RC Fundamentals — active reading, passage mapping, main-idea hunting',d:'DI Basics — reading tables, intro to bar/line/pie charts'},
+  {phase:'Foundation',q:'Arithmetic I — percentages, profit & loss, discount',v:'RC practice + Critical Reasoning intro (argument structure)',d:'LR — linear & circular arrangements'},
+  {phase:'Foundation',q:'Arithmetic II — ratio, proportion, partnership',v:'CR — assumption, strengthen, weaken question types',d:'DI — caselets + intro to GMAT Data Sufficiency',sun:'Diagnostic Mock 1 (full-length) + honest analysis'},
+  {phase:'Foundation',q:'Arithmetic III — averages, mixtures & alligation',v:'RC — inference, tone & author attitude',d:'LR — puzzles: seating, scheduling, distribution'},
+  {phase:'Foundation',q:'Arithmetic IV — time-speed-distance, trains, boats & races',v:'Para-jumbles, para-summary, odd-sentence-out (CAT VARC)',d:'DI — multi-graph sets (bar + line + pie combined)'},
+  {phase:'Foundation',q:'Arithmetic V — time & work, pipes & cisterns, simple/compound interest',v:'CR — evaluate, paradox, conclusion',d:'LR — distribution, grouping & selection',sun:'Diagnostic Mock 2 (full-length) + compare to Mock 1'},
+  // ---- Phase 2 · Core (Wk 7-13) ----
+  {phase:'Core',q:'Algebra I — linear & quadratic equations',v:'RC advanced — structure, function & author attitude',d:'Data Insights — multi-source reasoning'},
+  {phase:'Core',q:'Algebra II — inequalities, modulus, absolute value',v:'Sentence Correction (GMAT) + odd-one-out drills (CAT)',d:'LR — games, conditional logic'},
+  {phase:'Core',q:'Algebra III — functions, graphs, maxima/minima',v:'RC — speed reading + vocabulary-in-context',d:'Data Insights — two-part analysis',sun:'Mock 3 (timed, exam conditions) + sectional analysis'},
+  {phase:'Core',q:'Algebra IV — logarithms, progressions (AP/GP/HP)',v:'Mixed verbal — RC + CR timed sets',d:'DI — graphics interpretation'},
+  {phase:'Core',q:'Geometry I — lines, angles, triangles',v:'CR — bold-face, complete-the-passage, advanced',d:'DILR — CAT-style 4-set selection drills'},
+  {phase:'Core',q:'Geometry II — circles, polygons, mensuration (2D/3D)',v:'RC — dense passages (philosophy, science, economics)',d:'LR — complex multi-layer puzzles',sun:'Mock 4 (timed) + build master error log'},
+  {phase:'Core',q:'Geometry III — coordinate geometry + trigonometry basics',v:'Verbal — full-section timed practice',d:'Data Sufficiency — advanced (GMAT)'},
+  // ---- Phase 3 · Advanced & Integration (Wk 14-17) ----
+  {phase:'Advanced',q:'Modern Math — permutations & combinations',v:'Para-completion & inference (CAT) + RC',d:'DILR — mixed timed sets',sun:'Mock 5 (timed) + weak-area triage'},
+  {phase:'Advanced',q:'Modern Math — probability, set theory, Venn diagrams',v:'Mixed verbal — timed RC+CR+SC sets',d:'DI — calculation-heavy caselets'},
+  {phase:'Advanced',q:'Number properties + Quant shortcuts & techniques',v:'SC + CR mixed (GMAT focus)',d:'LR — toughest games & arrangements',sun:'Mock 6 (timed) + measure improvement vs Mock 4'},
+  {phase:'Advanced',q:'Quant — mixed advanced problems + speed techniques',v:'RC — full-section + timing strategy',d:'DILR/DI — set-selection mastery (pick the right 2 of 4)'},
+  // ---- Phase 4 · Test Mode (Wk 18-21) ----
+  {phase:'Test Mode',q:'Full Quant revision + weak-area drills',v:'Verbal — full-section timed daily',d:'DI/LR — full-section timed daily',sun:'Mock 7 (timed)'},
+  {phase:'Test Mode',q:'Weak-area deep dive — Quant (bottom 2 topics)',v:'Weak-area deep dive — Verbal (bottom 2 types)',d:'Weak-area deep dive — DILR/DI (bottom 2 set-types)',sun:'Mock 8 (timed) + deep analysis'},
+  {phase:'Test Mode',q:'Speed & accuracy — timed Quant sectionals + error review',v:'Timed Verbal sectionals + re-attempt past mistakes',d:'Timed DILR/DI sectionals + set-selection strategy',sun:'Mock 9 (timed)'},
+  {phase:'Test Mode',q:'Mixed mocks + master error-log review',v:'Re-do all flagged verbal questions',d:'Re-do all flagged DILR/DI sets',sun:'Mock 10 (timed, full dress rehearsal)'},
+  // ---- Phase 5 · Taper (Wk 22) ----
+  {phase:'Taper',q:'Light revision — formula sheets, shortcut notebook, no new topics',v:'Light revision — CR frameworks, SC rules, read 1 article/day',d:'Light revision — replay best set-selection patterns, stay sharp',sun:'Final Mock 11 + taper, rest, confidence — CAT is Nov 29! 🎯'}
+];
+
+const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const SEC = {q:{name:'Quant',cls:'q',col:'#f59e0b'},v:{name:'Verbal',cls:'v',col:'#34d399'},d:{name:'DILR / Data Insights',cls:'d',col:'#f472b6'},m:{name:'Mock / Review',cls:'m',col:'#60a5fa'}};
+
+/* Build tasks for a given week (0-based) and day index (0=Mon..6=Sun) */
+function dayTasks(wi,di){
+  const w=WEEKS[wi];
+  const AM='06:00–07:30', PM='21:30–23:00';
+  const id=(s)=>`w${wi}d${di}s${s}`;
+  if(di===6){ // Sunday — heavy day
+    const mockDay = !!w.sun && /Mock/.test(w.sun);
+    return [
+      {id:id(0),time:'08:00–11:00',sec:mockDay?'m':'q',title: mockDay? w.sun.split('+')[0].trim() : 'Long practice block — '+w.q.split('—')[0].trim()+' (full set)'},
+      {id:id(1),time:'11:30–13:00',sec:'m',title: mockDay? 'Deep mock analysis — every wrong & every guess' : 'Mixed timed set across all sections'},
+      {id:id(2),time:'15:00–17:00',sec:'v',title:'Revision of the week\'s weak topics + re-do flagged questions'},
+      {id:id(3),time:'17:00–18:00',sec:'m',title:'Update error log + formula sheet, plan next week'}
+    ];
+  }
+  // Weekday rotation
+  const map=[
+    {am:['q',w.q+' — concepts + worked examples'], pm:['q',w.q.split('—')[0].trim()+' — 20 practice problems']},
+    {am:['v',w.v+' — technique + 1 passage/set'], pm:['v',w.v.split('—')[0].trim()+' — practice set (timed)']},
+    {am:['d',w.d+' — method + 1 walkthrough set'], pm:['d',w.d.split('—')[0].trim()+' — practice set (timed)']},
+    {am:['q',w.q.split('—')[0].trim()+' — advanced problems + formula recap'], pm:['m','Mixed Quant drill — 25 Qs timed']},
+    {am:['v',w.v.split('—')[0].trim()+' — harder set + review'], pm:['m','Verbal timed drill — RC + CR mix']},
+    {am:['d',w.d.split('—')[0].trim()+' — advanced / mixed sets'], pm:['m','Weekly review + update error log']}
+  ][di];
+  return [
+    {id:id(0),time:AM,sec:map.am[0],title:map.am[1]},
+    {id:id(1),time:PM,sec:map.pm[0],title:map.pm[1]}
+  ];
+}
+
+function allTasks(){ const a=[]; for(let wi=0;wi<WEEKS.length;wi++) for(let di=0;di<7;di++) a.push(...dayTasks(wi,di)); return a; }
+
+/* =================== STATE =================== */
+const LS='catgmat_v1';
+let S = load();
+function load(){ try{ return JSON.parse(localStorage.getItem(LS))||{}; }catch(e){ return {}; } }
+function save(){ localStorage.setItem(LS, JSON.stringify(S)); }
+function def(){
+  if(!S.start){ S.start='2026-06-28'; }
+  if(!S.exam){ S.exam='2026-11-29'; }
+  if(S.exam==='2026-09-27'){ S.exam='2026-11-29'; } // migrate old 13-week default → real CAT date
+  if(!S.done) S.done={};
+  if(!S.notes) S.notes={};
+  if(!S.mocks) S.mocks=[];
+  if(!S.pomo) S.pomo={};
+  save();
+}
+def();
+
+/* =================== HELPERS =================== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function parseD(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function fmtD(dt){return dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
+function isoD(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+function daysBetween(a,b){return Math.floor((b-a)/86400000);}
+function todayDate(){ return parseD('2026-06-28'); } // session "today"; updated live below
+function realToday(){ const n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+
+/* Map a calendar date -> {wi,di} within plan, or null */
+function planPos(dt){
+  const start=parseD(S.start);
+  const off=daysBetween(start,dt);
+  if(off<0||off>WEEKS.length*7-1) return null;
+  return {wi:Math.floor(off/7), di:off%7, off};
+}
+function currentWeek(){
+  const pos=planPos(realToday());
+  if(pos) return pos.wi+1;
+  if(realToday()<parseD(S.start)) return 1;
+  return WEEKS.length;
+}
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1800); }
+
+/* =================== PROGRESS =================== */
+function computeProgress(){
+  const tasks=allTasks();
+  const total=tasks.length, done=tasks.filter(t=>S.done[t.id]).length;
+  const bySec={q:[0,0],v:[0,0],d:[0,0],m:[0,0]};
+  tasks.forEach(t=>{bySec[t.sec][1]++; if(S.done[t.id])bySec[t.sec][0]++;});
+  return {total,done,bySec};
+}
+function streak(){
+  // count consecutive days (ending today/last active) with >=1 done task
+  let c=0; let cur=realToday();
+  for(let i=0;i<120;i++){
+    const pos=planPos(cur);
+    if(pos){
+      const has=dayTasks(pos.wi,pos.di).some(t=>S.done[t.id]);
+      if(has){c++;} else if(i>0){break;} else {/*today not done yet, keep looking back*/}
+    }
+    cur=new Date(cur.getTime()-86400000);
+    if(cur<parseD(S.start)) break;
+  }
+  return c;
+}
+
+function renderDash(){
+  const ex=parseD(S.exam), st=parseD(S.start);
+  $('#examLabel').textContent = fmtD(ex)+' · '+ex.getFullYear()+'  (start: '+fmtD(st)+')';
+  // countdown
+  const left=daysBetween(realToday(),ex);
+  const wks=Math.max(0,Math.floor(left/7)), dys=Math.max(0,left%7);
+  const totDays = daysBetween(st,ex);
+  const elapsed = Math.min(totDays, Math.max(0, daysBetween(st,realToday())));
+  $('#countdown').innerHTML=`
+    <div class="cd"><b>${Math.max(0,left)}</b><span>days left</span></div>
+    <div class="cd"><b>${wks}</b><span>weeks</span></div>
+    <div class="cd"><b>${dys}</b><span>+ days</span></div>
+    <div class="cd"><b>${elapsed}</b><span>days in</span></div>`;
+  // ring
+  const p=computeProgress();
+  const pct= p.total? Math.round(p.done/p.total*100):0;
+  $('#ringPct').textContent=pct+'%';
+  $('#ringSub').textContent=p.done+' / '+p.total+' tasks';
+  const C=2*Math.PI*50;
+  $('#ringFg').setAttribute('stroke-dasharray',C);
+  $('#ringFg').setAttribute('stroke-dashoffset', C*(1-pct/100));
+  // stats
+  $('#stStreak').textContent=streak();
+  $('#stWeek').textContent=currentWeek();
+  const lastM=S.mocks[S.mocks.length-1];
+  $('#stMock').textContent= lastM&&lastM.pct? lastM.pct+'%' : '—';
+  // section progress
+  $('#sectionProgress').innerHTML = Object.entries(p.bySec).map(([k,[d,t]])=>{
+    const pc=t?Math.round(d/t*100):0; const s=SEC[k];
+    return `<div>
+      <div class="row"><span class="pill ${s.cls}">${s.name}</span><span class="spacer"></span><span class="muted tiny">${d}/${t} · ${pc}%</span></div>
+      <div class="pbar"><i style="width:${pc}%;background:${s.col}"></i></div>
+    </div>`;
+  }).join('');
+}
+
+/* =================== TODAY VIEW =================== */
+let viewDate = realToday();
+(function clampView(){ const st=parseD(S.start),ex=parseD(S.exam); if(viewDate<st)viewDate=st; if(viewDate>ex)viewDate=ex; })();
+
+function renderToday(){
+  const pos=planPos(viewDate);
+  const isToday = isoD(viewDate)===isoD(realToday());
+  $('#todayHeading').textContent = (isToday?'Today · ':'')+fmtD(viewDate);
+  const cont=$('#dayContext');
+  if(!pos){
+    $('#todayTasks').innerHTML='<p class="sub" style="text-align:center;padding:24px">This date is outside your 22-week plan window.</p>';
+    cont.textContent=''; return;
+  }
+  const w=WEEKS[pos.wi];
+  cont.innerHTML=`Week ${pos.wi+1} · <span class="pill ${pos.di===6?'m':'q'}">${w.phase}</span>`;
+  const tasks=dayTasks(pos.wi,pos.di);
+  let html='';
+  // morning block label
+  if(pos.di<6){
+    html+=taskHTML(tasks[0]);
+    html+=`<div class="blocked">🔒 <span>09:00–21:00 &nbsp;·&nbsp; WORK — unavailable</span></div>`;
+    html+=taskHTML(tasks[1]);
+  } else {
+    html+=`<div class="sub" style="margin-bottom:10px">🌞 <b>Sunday — your big day.</b> No job. Treat it like exam day + recovery.</div>`;
+    html+=tasks.map(taskHTML).join('');
+  }
+  $('#todayTasks').innerHTML=html;
+  bindChecks($('#todayTasks'));
+  // note
+  const nk=isoD(viewDate);
+  $('#dayNote').value = S.notes[nk]||'';
+}
+function taskHTML(t){
+  const s=SEC[t.sec]; const done=S.done[t.id]?'done':'';
+  return `<div class="task ${done}" data-id="${t.id}">
+    <div class="chk" data-id="${t.id}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0b0f14" stroke-width="3.5"><path d="M5 12l5 5L20 6"/></svg></div>
+    <div style="flex:1">
+      <div class="title">${t.title}</div>
+      <div class="meta"><span class="time">${t.time}</span><span class="pill ${s.cls}">${s.name}</span></div>
+    </div>
+  </div>`;
+}
+function bindChecks(root){
+  $$('.chk',root).forEach(c=>c.onclick=()=>{
+    const id=c.dataset.id; S.done[id]=!S.done[id]; if(!S.done[id])delete S.done[id]; save();
+    renderToday(); renderDash(); renderWeeks();
+    if(S.done[id]) toast('✓ Done — keep the streak alive');
+  });
+}
+
+/* =================== PLAN / WEEKS =================== */
+function renderWeeks(){
+  const cur=currentWeek();
+  $('#weekList').innerHTML = WEEKS.map((w,wi)=>{
+    const tasks=[]; for(let di=0;di<7;di++) tasks.push(...dayTasks(wi,di));
+    const done=tasks.filter(t=>S.done[t.id]).length;
+    const pc=Math.round(done/tasks.length*100);
+    const isCur=(wi+1)===cur;
+    const open = (S.open===wi)?'open':'';
+    return `<div class="week ${open}" data-wi="${wi}">
+      <div class="week-h ${isCur?'cur':''}" data-wi="${wi}">
+        <div class="week-num">${wi+1}</div>
+        <div>
+          <div class="week-title">${w.q.split('—')[0].trim()} · ${w.v.split('—')[0].trim()} · ${w.d.split('—')[0].trim()}</div>
+          <div class="week-meta"><span class="pill ${wi<4?'q':wi<9?'v':wi<12?'m':'d'}">${w.phase}</span> &nbsp; ${done}/${tasks.length} tasks · ${pc}% ${isCur?'· <b style=\"color:var(--acc2)\">you are here</b>':''}</div>
+        </div>
+        <span class="caret">▾</span>
+      </div>
+      <div class="week-body">
+        <div class="focus-grid">
+          <div class="focus-box"><h4 style="color:var(--q)">Quant</h4><p>${w.q}</p></div>
+          <div class="focus-box"><h4 style="color:var(--v)">Verbal</h4><p>${w.v}</p></div>
+          <div class="focus-box"><h4 style="color:var(--d)">DILR / DI</h4><p>${w.d}</p></div>
+        </div>
+        ${w.sun?`<div class="note" style="margin:12px 0 4px">🎯 <b>Sunday milestone:</b> ${w.sun}</div>`:''}
+        <table style="margin-top:12px"><thead><tr><th>Day</th><th>Slot</th><th>Task</th><th></th></tr></thead><tbody>
+        ${[0,1,2,3,4,5,6].map(di=>dayTasks(wi,di).map((t,k)=>{
+          const s=SEC[t.sec];const done=S.done[t.id]?'done':'';
+          return `<tr class="${done}" style="${done?'opacity:.5':''}">
+            ${k===0?`<td rowspan="${dayTasks(wi,di).length}"><b>${DOW[di]}</b></td>`:''}
+            <td class="tiny muted" style="white-space:nowrap">${t.time}</td>
+            <td>${t.title} <span class="pill ${s.cls}" style="transform:scale(.85)">${s.name}</span></td>
+            <td><div class="chk" data-id="${t.id}" style="width:20px;height:20px;${S.done[t.id]?'background:var(--ok);border-color:var(--ok)':''}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b0f14" stroke-width="3.5" style="opacity:${S.done[t.id]?1:0}"><path d="M5 12l5 5L20 6"/></svg></div></td>
+          </tr>`;
+        }).join('')).join('')}
+        </tbody></table>
+      </div>
+    </div>`;
+  }).join('');
+  // bind week toggles
+  $$('.week-h').forEach(h=>h.onclick=()=>{
+    const wi=+h.dataset.wi; S.open=(S.open===wi)?-1:wi; save(); renderWeeks();
+  });
+  bindChecks($('#weekList'));
+}
+
+/* =================== MOCKS =================== */
+function renderMocks(){
+  const tb=$('#mockTable tbody');
+  if(!S.mocks.length){ $('#noMocks').style.display='block'; tb.innerHTML=''; return; }
+  $('#noMocks').style.display='none';
+  tb.innerHTML=S.mocks.map((m,i)=>`<tr>
+    <td>${i+1}</td><td class="tiny">${m.date||'—'}</td>
+    <td><span class="pill ${m.exam==='GMAT'?'m':'q'}">${m.exam}</span></td>
+    <td class="scorechip">${m.score||'—'}</td>
+    <td class="scorechip">${m.pct?m.pct+'%':'—'}</td>
+    <td class="tiny muted">${m.weak||'—'}</td>
+    <td><a href="#" class="tiny" data-del="${i}" style="color:#f87171">delete</a></td>
+  </tr>`).join('');
+  $$('[data-del]',tb).forEach(a=>a.onclick=(e)=>{e.preventDefault();S.mocks.splice(+a.dataset.del,1);save();renderMocks();renderDash();});
+}
+
+/* =================== TIMER =================== */
+let tMin=25,tSec=0,tInt=null,tRunning=false;
+function paintClock(){ $('#clock').textContent=String(tMin).padStart(2,'0')+':'+String(tSec).padStart(2,'0'); }
+function tick(){
+  if(tSec===0){ if(tMin===0){ finishPomo(); return; } tMin--; tSec=59; } else tSec--;
+  paintClock();
+}
+function finishPomo(){
+  clearInterval(tInt);tRunning=false;$('#tStart').textContent='Start';
+  const k=isoD(realToday()); S.pomo[k]=(S.pomo[k]||0)+1; save(); paintPomo();
+  toast('🎉 Session complete — take a break');
+  try{new AudioContext();}catch(e){}
+}
+function paintPomo(){ $('#pomoCount').textContent=S.pomo[isoD(realToday())]||0; }
+
+/* =================== TABS =================== */
+$$('#nav button').forEach(b=>b.onclick=()=>{
+  $$('#nav button').forEach(x=>x.classList.remove('active'));
+  $$('.tab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); $('#'+b.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* =================== EVENTS =================== */
+$('#prevDay').onclick=()=>{viewDate=new Date(viewDate.getTime()-86400000);renderToday();};
+$('#nextDay').onclick=()=>{viewDate=new Date(viewDate.getTime()+86400000);renderToday();};
+$('#todayBtn').onclick=()=>{viewDate=realToday();renderToday();};
+$('#dayNote').oninput=(e)=>{S.notes[isoD(viewDate)]=e.target.value;save();};
+$('#editDates').onclick=()=>{
+  const s=prompt('Plan START date (YYYY-MM-DD):',S.start); if(!s)return;
+  const ex=prompt('EXAM date (YYYY-MM-DD):',S.exam); if(!ex)return;
+  S.start=s.trim();S.exam=ex.trim();save();renderAll();toast('Dates updated');
+};
+$('#addMock').onclick=()=>{
+  const m={date:$('#mDate').value,exam:$('#mExam').value,score:$('#mScore').value,pct:$('#mPct').value,weak:$('#mWeak').value};
+  if(!m.score&&!m.pct){toast('Add a score or percentile first');return;}
+  S.mocks.push(m);save();renderMocks();renderDash();
+  $('#mScore').value='';$('#mPct').value='';$('#mWeak').value='';
+  toast('Mock logged ✓');
+};
+$('#timerModes').onclick=(e)=>{
+  const b=e.target.closest('button'); if(!b)return;
+  $$('#timerModes button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  clearInterval(tInt);tRunning=false;$('#tStart').textContent='Start';
+  tMin=+b.dataset.min;tSec=0;paintClock();
+};
+$('#tStart').onclick=()=>{
+  if(tRunning){clearInterval(tInt);tRunning=false;$('#tStart').textContent='Resume';}
+  else{tInt=setInterval(tick,1000);tRunning=true;$('#tStart').textContent='Pause';}
+};
+$('#tReset').onclick=()=>{clearInterval(tInt);tRunning=false;$('#tStart').textContent='Start';
+  const m=+$('#timerModes button.active').dataset.min;tMin=m;tSec=0;paintClock();};
+$('#resetAll').onclick=(e)=>{e.preventDefault();
+  if(confirm('Erase ALL progress, notes, mocks and reset dates? This cannot be undone.')){
+    localStorage.removeItem(LS);S=load();def();renderAll();toast('All data reset');
+  }};
+
+/* =================== INIT =================== */
+function renderAll(){ renderDash(); renderToday(); renderWeeks(); renderMocks(); paintPomo(); paintClock(); }
+$('#mDate').value=isoD(realToday());
+if(S.open===undefined){ S.open=Math.max(0,currentWeek()-1); save(); }
+renderAll();
+</script>
+</body>
+</html>
